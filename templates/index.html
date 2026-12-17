@@ -1,0 +1,206 @@
+{# A stack of photos that shuffles by itself. images: file paths in static/img (text) or dicts {src, caption, fit}. #}
+{% macro deck(images, alt, shape="landscape", cert=False) %}
+<div class="deck-wrap">
+  <div class="deck {{ shape }}" role="group" aria-label="{{ alt }}">
+    {% for item in images %}
+    {% set src = item if item is string else item.src %}
+    <button type="button" class="photo{% if item is not string and item.fit %} {{ item.fit }}{% endif %}" data-caption="{% if item is not string %}{{ item.caption or '' }}{% endif %}" aria-label="Enlarge photo {{ loop.index }}">
+      <img src="{{ url_for('static', filename='img/' ~ src) }}" alt="{{ alt }}, photo {{ loop.index }}" draggable="false">
+    </button>
+    {% endfor %}
+    {% if cert %}
+    {# Spare slot for the certificate: replace award-cert.svg with the real file later #}
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="{{ url_for('static', filename='img/award-cert.svg') }}" alt="{{ alt }}, certificate" draggable="false">
+    </button>
+    {% endif %}
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo">&#8249;</button>
+    <div class="dots">{% for item in images %}<button type="button" aria-label="Show photo {{ loop.index }}"></button>{% endfor %}{% if cert %}<button type="button" aria-label="Show certificate"></button>{% endif %}</div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo">&#8250;</button>
+  </div>
+</div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IN-Cube</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Sticky menu: each link jumps to the section with the same id -->
+  <nav class="menu">
+    <a class="brand" href="#top">IN-Cube</a>
+    <div class="menu-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#main-content">Content</a>
+      <a href="#team">Team</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#poster">Poster</a>
+      <a href="#presentation">Video</a>
+      <a href="#achievements">Awards</a>
+    </div>
+  </nav>
+
+  <!-- Top of page: screen + link on the left, abstract on the right -->
+  <header class="hero" id="top">
+    <div class="hero-left">
+      <!-- Our system: replace static/img/system.png to update the picture -->
+      <div class="monitor">
+        <img src="{{ url_for('static', filename='img/system.png') }}" alt="IN-Cube system on a laptop screen (demo data)">
+        <!-- Replace href="#" with the web app link -->
+        <a class="screen-link" href="#"><span>Click for Web App &rarr;</span></a>
+      </div>
+    </div>
+
+    <div id="abstract">
+      <h1>Development of a Prototype Decision Support System for Physicians in Insulin Dose Adjustment for Diabetes in Pregnancy</h1>
+      <h2 class="pill">Abstract</h2>
+      <p class="abstract" id="abstract-text">Gestational diabetes is increasingly prevalent and affects maternal and infant health. Achieving target glycemic control requires ongoing physician-led dose adjustment, a resource scarce in underserved areas. This study aimed to develop an AI system with two insulin-dose prediction models (X1, X2) to support physicians' insulin-adjustment decisions in pregnant women with diabetes.<br><br>
+        This Research and Development study used clinical data from insulin-treated pregnant women with diabetes at Khon Kaen Hospital to develop two Stateful LSTM models predicting X1 and X2 insulin doses.<br><br>
+        The X1 model (n = 3,061 observations) achieved RMSE = 5.00, MAE = 1.48 units, R² = 0.73, and Pearson's r = 0.87, with 95.5% within ±4 units of actual value, though accuracy declined at high doses (MAE 9.68 vs. 0.80, low doses). The X2 model (n = 2,364 observations) achieved RMSE = 3.72, MAE = 2.79 units, R² = 0.62, and Pearson's r = 0.82, with 75.8% within ±4 units.<br><br>
+        These preliminary findings suggest the models—particularly X1—predict insulin doses with satisfactory accuracy and show potential as a clinical decision-support tool.</p>
+      <button type="button" class="more" id="more" aria-controls="abstract-text" aria-expanded="false">(more)</button>
+      <p class="keywords"><strong>Keywords:</strong>
+        <span>Diabetes in pregnancy</span>
+        <span>Insulin dose prediction</span>
+        <span>Stateful LSTM</span>
+        <span>Clinical decision support system</span>
+      </p>
+    </div>
+  </header>
+
+<main>
+
+
+  <!-- 3. Main Content: replace href="#" with real links -->
+  <section id="main-content">
+    <h2>Main Content</h2>
+    <div class="circles">
+      <div class="circle">
+        <span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v26H14z M28 6v10h10 M20 24h12 M20 30h12 M20 36h8"/></svg></span>
+        <span class="circle-title">Report</span>
+        <span class="note">Full project documentation</span>
+      </div>
+      <div class="circle">
+        <span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 10h30v22H9z M4 38h40 M16 26l6-7 5 4 6-8"/></svg></span>
+        <span class="circle-title">Web Application</span>
+        <span class="note">Prototype for physicians</span>
+      </div>
+      <div class="circle">
+        <span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14L6 24l10 10 M32 14l10 10-10 10 M28 10l-8 28"/></svg></span>
+        <span class="circle-title">Source Code</span>
+        <span class="note">How the system is built</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Team Members: copy one <article> to add a member -->
+  <section id="team">
+    <h2>Team Members</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="avatar" aria-hidden="true"></div>
+        <h3>[TBC: name]</h3>
+        <p class="role">Student</p>
+        <a href="#">GitHub</a>
+      </article>
+      <article class="card">
+        <div class="avatar" aria-hidden="true"></div>
+        <h3>[TBC: name]</h3>
+        <p class="role">Student</p>
+        <a href="#">GitHub</a>
+      </article>
+      <article class="card">
+        <div class="avatar" aria-hidden="true"></div>
+        <h3>[TBC: name]</h3>
+        <p class="role advisor">Advisor</p>
+        <a href="#">GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Workflow: put images in static/img/ and change the filename -->
+  <section id="workflow">
+    <h2>Workflow / System Architecture</h2>
+    {{ deck([
+      {"src": "workflow/clinical.jpg", "caption": "Overview of the IN-Cube Clinical Workflow", "fit": "contain"},
+      {"src": "workflow/logging-to-dose.jpg", "caption": "IN-Cube Workflow: from Patient Logging to Physician-confirmed Dose", "fit": "contain"},
+      {"src": "workflow/system-architecture.jpg", "caption": "IN-Cube: System Architecture and AI Workflow", "fit": "contain"}
+    ], "IN-Cube workflow and system architecture diagrams", "wide") }}
+  </section>
+
+  <!-- 6. Project Poster -->
+  <section id="poster">
+    <h2>Project Poster</h2>
+    {{ deck([
+      {"src": "posters/inew-gen-poster.jpg", "caption": "Poster, Thailand New Gen Inventors Award (I-New Gen Award)", "fit": "contain"},
+      {"src": "posters/stt52-poster.jpg", "caption": "Poster, 52nd International Congress on Science, Technology and Technology-based Innovation (STT52)", "fit": "contain"}
+    ], "IN-Cube project posters", "portrait") }}
+  </section>
+
+  <!-- 7. Project Presentation -->
+  <section id="presentation">
+    <h2>Project Presentation</h2>
+    <figure>
+      <!-- When you have a video, delete the placeholder div and use:
+      <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID"
+              title="Project presentation" allowfullscreen></iframe> -->
+      <div class="video placeholder video-box" role="img" aria-label="Video placeholder">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M20 16l12 8-12 8z"/></svg>
+        <span>Video coming soon</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 8. Activities & Achievements -->
+  <section id="achievements">
+    <h2>Activities &amp; Achievements</h2>
+    <!-- To add an award: copy one entry. "images" are files in static/img; every award also gets a spare slot for its certificate -->
+    {% set awards = [
+      {"title": "Bronze Prize", "meta": "Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand", "extra": "Poster presentation, 52nd International Congress on Science, Technology and Technology-based Innovation (STT52), Khon Kaen University, Thailand", "year": "2026",
+       "images": ["awards/yrss-1.jpg", "awards/yrss-2.jpg", "awards/yrss-3.jpg"]},
+      {"title": "Finalist", "meta": "Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT)", "year": "2026",
+       "images": ["awards/inew-1.jpg", "awards/inew-2.jpg", {"src": "awards/inew-3.jpg", "fit": "contain"}]},
+      {"title": "Honourable Mention", "meta": "STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI)", "year": "2026",
+       "images": ["awards/sti-1.jpg", "awards/sti-2.jpg", "awards/sti-3.jpg", "awards/sti-4.jpg", "awards/sti-5.jpg", "awards/sti-6.jpg"]},
+      {"title": "Finalist", "meta": "KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University", "year": "2026",
+       "images": ["awards/medai-1.jpg", "awards/medai-2.jpg", "awards/medai-3.jpg"]},
+      {"title": "Project Development Grant", "meta": "28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA)", "year": "2026",
+       "images": ["awards/nsc-1.jpg", "awards/nsc-2.jpg", "awards/nsc-3.jpg", "awards/nsc-4.jpg"]}
+    ] %}
+    <div class="awards" id="awards">
+      <button type="button" class="nav-arrow" id="award-prev" aria-label="Previous award">&#8592;</button>
+      <div class="award-stage">
+        {% for award in awards %}
+        <div class="award" {% if not loop.first %}hidden{% endif %}>
+          {{ deck(award.images, award.title ~ ", " ~ award.meta, "landscape", True) }}
+          <p class="award-title">{{ award.title }}</p>
+          <p class="award-meta">{{ award.meta }}{% if award.extra %}<br>{{ award.extra }}{% endif %} &middot; {{ award.year }}</p>
+        </div>
+        {% endfor %}
+        <p class="award-count" id="award-count" aria-live="polite">1 / {{ awards|length }}</p>
+      </div>
+      <button type="button" class="nav-arrow" id="award-next" aria-label="Next award">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer>&copy; 2026 IN-Cube</footer>
+</main>
+
+<!-- Popup used to enlarge a certificate -->
+<dialog id="lightbox">
+  <button type="button" id="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</dialog>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
