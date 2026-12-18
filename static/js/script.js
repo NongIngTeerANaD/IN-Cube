@@ -118,21 +118,172 @@ function initDeck(wrap) {
 
 const deckByWrap = new Map([...document.querySelectorAll(".deck-wrap")].map((wrap) => [wrap, initDeck(wrap)]));
 
-// Awards: the big arrows change the award
-(() => {
-  const root = document.getElementById("awards");
-  if (!root) return;
-  const awards = [...root.querySelectorAll(".award")];
-  const counter = document.getElementById("award-count");
-  let current = 0;
 
-  function showAward(index) {
-    awards[current].hidden = true;
-    current = (index + awards.length) % awards.length;
-    awards[current].hidden = false;
-    deckByWrap.get(awards[current].querySelector(".deck-wrap")).reset();
-    counter.textContent = `${current + 1} / ${awards.length}`;
+// Abstract: show a few lines first, "(more)" / "(less)" shows the rest
+const abstractText = document.getElementById("abstract-text");
+const moreButton = document.getElementById("more");
+const hero = document.querySelector(".hero");
+const wideScreen = window.matchMedia("(min-width: 861px)");
+let expanded = false;
+
+abstractText.classList.add("clamp");
+
+// Hide the button when the whole text already fits
+function checkMore() {
+  if (expanded) return;
+  moreButton.hidden = abstractText.scrollHeight <= abstractText.clientHeight + 1;
+}
+
+moreButton.addEventListener("click", () => {
+  expanded = !expanded;
+  abstractText.classList.toggle("clamp", !expanded);
+  moreButton.textContent = expanded ? "(less)" : "(more)";
+  moreButton.setAttribute("aria-expanded", String(expanded));
+  alignHero();
+});
+
+// Desktop: laptop top = title top, laptop bottom = keywords bottom.
+// Finds the smallest laptop width (and the fewest lines of text) that makes the laptop at least as tall as the text,
+// then gives the spare height to the keywords' top margin so both bottoms line up.
+function alignHero() {
+  const monitor = hero.querySelector(".monitor");
+  const title = document.querySelector("#abstract h1");
+  const keywords = hero.querySelector(".keywords");
+  keywords.style.marginTop = "";
+  if (!wideScreen.matches || expanded) {
+    hero.style.removeProperty("--laptop");
+    hero.style.removeProperty("--lines");
+    checkMore();
+    return;
   }
-  document.getElementById("award-prev").addEventListener("click", () => showAward(current - 1));
-  document.getElementById("award-next").addEventListener("click", () => showAward(current + 1));
-})();
+  // laptop height minus text height for a given laptop share and number of lines
+  const gap = (share, lines) => {
+    hero.style.setProperty("--laptop", `${share * 100}%`);
+    hero.style.setProperty("--lines", lines);
+    keywords.style.marginTop = "";
+    return monitor.getBoundingClientRect().height -
+      (keywords.getBoundingClientRect().bottom - title.getBoundingClientRect().top);
+  };
+  const MIN = 0.38, MAX = 0.56;
+  for (let lines = 4; lines >= 2; lines--) {
+    if (gap(MAX, lines) < 0 && lines > 2) continue;   // text too tall: try fewer lines
+    let low = MIN, high = MAX;
+    for (let i = 0; i < 14; i++) {
+      const mid = (low + high) / 2;
+      if (gap(mid, lines) >= 0) high = mid; else low = mid;
+    }
+    const spare = gap(high, lines);
+    if (spare > 0) keywords.style.marginTop = `${8 + spare}px`;
+    break;
+  }
+  checkMore();
+}
+
+let alignQueued = false;
+function queueAlign() {
+  if (alignQueued) return;
+  alignQueued = true;
+  requestAnimationFrame(() => { alignQueued = false; alignHero(); });
+}
+window.addEventListener("resize", queueAlign);
+window.addEventListener("load", alignHero);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignHero);
+alignHero();
+
+// ===== Creative layer =====
+// Scroll progress bar + back-to-top button
+const progressBar = document.getElementById("progress-bar");
+const toTop = document.getElementById("to-top");
+let progTick = false;
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progressBar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  toTop.classList.toggle("show", scrollY > innerHeight * 0.8);
+  progTick = false;
+}
+window.addEventListener("scroll", () => { if (!progTick) { progTick = true; requestAnimationFrame(updateProgress); } }, { passive: true });
+updateProgress();
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+
+// Mouse spotlight on cards
+document.querySelectorAll(".card").forEach((el) => {
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+});
+
+// Team: Contact button opens/closes the details under it
+document.querySelectorAll(".contact-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open);
+    document.getElementById(btn.getAttribute("aria-controls")).classList.toggle("open", open);
+  });
+});
+
+// Background photos: first photo in the top half of the page, second photo in the bottom half
+const bgLayers = document.querySelectorAll(".bg-layer");
+function updateBg() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const second = max > 0 && scrollY / max > 0.45;
+  bgLayers[0].classList.toggle("on", !second);
+  bgLayers[1].classList.toggle("on", second);
+}
+window.addEventListener("scroll", () => requestAnimationFrame(updateBg), { passive: true });
+updateBg();
+
+// ===== Layout layer =====
+// Spine on the left fills as the page scrolls; the step list lights up step by step
+const mainEl = document.querySelector("main");
+const spineFill = document.getElementById("spine-fill");
+const stepItems = [...document.querySelectorAll(".step")];
+const stepList = document.getElementById("steps");
+
+// Awards: vertical scroll moves the timeline sideways (wide screens only)
+const hOuter = document.getElementById("awards");
+const hTrack = document.getElementById("htrack");
+const wideLayout = window.matchMedia("(min-width: 1000px)");
+
+function sizeTrack() {
+  if (!wideLayout.matches || reducedMotion) { hOuter.style.height = ""; hTrack.style.transform = ""; return; }
+  const extra = Math.max(0, hTrack.scrollWidth - hTrack.parentElement.clientWidth);
+  hOuter.style.height = `calc(100vh - var(--menu-height) + ${extra}px)`;
+  hOuter.dataset.extra = extra;
+}
+
+function onLayoutScroll() {
+  const r = mainEl.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
+  spineFill.style.transform = `scaleY(${p})`;
+
+  const lr = stepList.getBoundingClientRect();
+  const sp = Math.min(1, Math.max(0, (innerHeight * 0.6 - lr.top) / lr.height));
+  stepList.style.setProperty("--fill", sp);
+  stepItems.forEach((li) => li.classList.toggle("lit", li.getBoundingClientRect().top < innerHeight * 0.6));
+
+  if (wideLayout.matches && !reducedMotion) {
+    const menuH = 60, or = hOuter.getBoundingClientRect();
+    const extra = +hOuter.dataset.extra || 0;
+    const travel = or.height - (innerHeight - menuH);
+    const hp = travel > 0 ? Math.min(1, Math.max(0, (menuH - or.top) / travel)) : 0;
+    hTrack.style.transform = `translateX(${-hp * extra}px)`;
+  }
+}
+let layoutTick = false;
+window.addEventListener("scroll", () => { if (!layoutTick) { layoutTick = true; requestAnimationFrame(() => { onLayoutScroll(); layoutTick = false; }); } }, { passive: true });
+window.addEventListener("resize", () => { sizeTrack(); onLayoutScroll(); });
+window.addEventListener("load", () => { sizeTrack(); onLayoutScroll(); });
+sizeTrack(); onLayoutScroll();
+
+// Laptop hotspots: hover on desktop, tap on touch screens
+document.querySelectorAll(".spot").forEach((spot) => {
+  spot.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !spot.classList.contains("open");
+    document.querySelectorAll(".spot.open").forEach((s) => s.classList.remove("open"));
+    spot.classList.toggle("open", open);
+  });
+});
+document.addEventListener("click", () => document.querySelectorAll(".spot.open").forEach((s) => s.classList.remove("open")));
