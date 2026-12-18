@@ -1,0 +1,571 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IN-Cube</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky menu: each link jumps to the section with the same id -->
+  <!-- Faded background photos: they cross-fade while scrolling -->
+  <div class="page-bg" aria-hidden="true">
+    <div class="bg-layer" style="background-image:url('img/bg/bg-1.jpg')"></div>
+    <div class="bg-layer" style="background-image:url('img/bg/bg-2.jpg')"></div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <nav class="menu">
+    <a class="brand" href="#top">IN-Cube</a>
+    <div class="menu-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#how">How it works</a>
+      <a href="#main-content">Content</a>
+      <a href="#team">Team</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#poster">Poster</a>
+      <a href="#presentation">Video</a>
+      <a href="#achievements">Awards</a>
+    </div>
+  </nav>
+
+  <!-- Top of page: screen + link on the left, abstract on the right -->
+  <header class="hero" id="top">
+    <div class="hero-left">
+      <!-- Our system: replace static/img/system.png to update the picture -->
+      <div class="monitor">
+        <img src="img/system.png" alt="IN-Cube system on a laptop screen (demo data)">
+        <!-- Replace href="#" with the web app link -->
+        <a class="screen-link" href="#"><span>Click for Web App &rarr;</span></a>
+        <!-- Hotspots: left/top are % of the laptop picture -->
+        
+        
+        <button type="button" class="spot below" style="left:74%;top:13%" aria-label="Patient summary">
+          <span class="spot-tip" role="tooltip"><strong>Patient summary</strong>Key clinical values for one patient at a glance (demo data shown).</span>
+        </button>
+        
+        <button type="button" class="spot below" style="left:24%;top:19.5%" aria-label="Alert banner">
+          <span class="spot-tip" role="tooltip"><strong>Alert banner</strong>Flags glucose patterns that need attention, such as readings above target that are not coming down.</span>
+        </button>
+        
+        <button type="button" class="spot" style="left:33%;top:43%" aria-label="Blood glucose trend">
+          <span class="spot-tip" role="tooltip"><strong>Blood glucose trend</strong>Pre-meal glucose against the target band, viewable over 3, 7, 14, 21 or 28 days.</span>
+        </button>
+        
+        <button type="button" class="spot" style="left:73%;top:41%" aria-label="Suggested doses">
+          <span class="spot-tip" role="tooltip"><strong>Suggested doses</strong>AI-suggested next doses for X1 and X2 in insulin units. The physician enters the final dose.</span>
+        </button>
+        
+      </div>
+    </div>
+
+    <div id="abstract">
+      <h1>Development of a Prototype Decision Support System for Physicians in Insulin Dose Adjustment for Diabetes in Pregnancy</h1>
+      <h2 class="pill">Abstract</h2>
+      <p class="abstract" id="abstract-text">Gestational diabetes is increasingly prevalent and affects maternal and infant health. Achieving target glycemic control requires ongoing physician-led dose adjustment, a resource scarce in underserved areas. This study aimed to develop an AI system with two insulin-dose prediction models (X1, X2) to support physicians' insulin-adjustment decisions in pregnant women with diabetes.<br><br>
+        This Research and Development study used clinical data from insulin-treated pregnant women with diabetes at Khon Kaen Hospital to develop two Stateful LSTM models predicting X1 and X2 insulin doses.<br><br>
+        The X1 model (n = 3,061 observations) achieved RMSE = 5.00, MAE = 1.48 units, R² = 0.73, and Pearson's r = 0.87, with 95.5% within ±4 units of actual value, though accuracy declined at high doses (MAE 9.68 vs. 0.80, low doses). The X2 model (n = 2,364 observations) achieved RMSE = 3.72, MAE = 2.79 units, R² = 0.62, and Pearson's r = 0.82, with 75.8% within ±4 units.<br><br>
+        These preliminary findings suggest the models—particularly X1—predict insulin doses with satisfactory accuracy and show potential as a clinical decision-support tool.</p>
+      <button type="button" class="more" id="more" aria-controls="abstract-text" aria-expanded="false">(more)</button>
+      <p class="keywords"><strong>Keywords:</strong>
+        <span>Diabetes in pregnancy</span>
+        <span>Insulin dose prediction</span>
+        <span>Stateful LSTM</span>
+        <span>Clinical decision support system</span>
+      </p>
+    </div>
+  </header>
+
+<main>
+  <div class="spine" aria-hidden="true"><span id="spine-fill"></span></div>
+
+  <!-- How it works: steps follow the team's workflow diagram -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <ol class="steps" id="steps">
+      
+      
+      <li class="step">
+        <span class="step-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z M10 18h4 M10 7h4"/></svg></span>
+        <div class="step-body">
+          <span class="step-no">Step 1</span>
+          <h3>Patient logs on LINE</h3>
+          <p>Before each meal, the patient records pre-meal blood glucose and the insulin doses taken.</p>
+        </div>
+      </li>
+      
+      <li class="step">
+        <span class="step-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <div class="step-body">
+          <span class="step-no">Step 2</span>
+          <h3>Data is checked and stored</h3>
+          <p>Records pass schema, range and duplicate checks, then are stored under a de-identified patient ID.</p>
+        </div>
+      </li>
+      
+      <li class="step">
+        <span class="step-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3 M6 6h12v12H6z M10 10h4v4h-4z"/></svg></span>
+        <div class="step-body">
+          <span class="step-no">Step 3</span>
+          <h3>AI suggests the next dose</h3>
+          <p>Two Stateful LSTM models suggest the next-slot X1 and X2 doses in insulin units, with alerts for glucose out of range.</p>
+        </div>
+      </li>
+      
+      <li class="step">
+        <span class="step-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-6 8-6s8 2 8 6 M16 17l1.5 1.5L20 16"/></svg></span>
+        <div class="step-body">
+          <span class="step-no">Step 4</span>
+          <h3>Physician reviews and decides</h3>
+          <p>On the Physician Web App, the doctor reviews the history and confirms, adjusts or rejects each suggestion. No dose is sent without physician confirmation.</p>
+        </div>
+      </li>
+      
+    </ol>
+  </section>
+
+
+
+  <!-- 3. Main Content: replace href="#" with real links -->
+  <section id="main-content">
+    <h2>Main Content</h2>
+    <div class="bento">
+      <div class="tile tile-app">
+        <div class="tile-text">
+          <span class="tile-kicker">Prototype</span>
+          <span class="tile-title">Web Application</span>
+          <span class="note">Physician dashboard for reviewing patients and suggested doses</span>
+        </div>
+        <div class="tile-shot"><img src="img/system-screen.jpg" alt="Physician web app screen (demo data)" loading="lazy"></div>
+      </div>
+      <div class="tile tile-report">
+        <span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v26H14z M28 6v10h10 M20 24h12 M20 30h12 M20 36h8"/></svg></span>
+        <span class="tile-kicker">Document</span>
+        <span class="tile-title">Report</span>
+        <span class="note">Full project documentation</span>
+        <span class="pages" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="tile tile-code">
+        <span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14L6 24l10 10 M32 14l10 10-10 10 M28 10l-8 28"/></svg></span>
+        <span class="tile-kicker">Repository</span>
+        <span class="tile-title">Source Code</span>
+        <span class="note">How the system is built</span>
+        <span class="chips"><span>Python</span><span>Stateful LSTM</span><span>X1 &middot; X2 models</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Team Members: copy one <article> to add a member -->
+  <section id="team">
+    <h2>Team Members</h2>
+    <div class="cards">
+      
+      
+      
+      <article class="card">
+        <img class="avatar" src="img/team/teeranad.jpg" alt="Teeranad Khorom" width="120" height="120">
+        <h3>Teeranad Khorom</h3>
+        <p class="role">Student</p>
+        <button type="button" class="contact-btn" aria-expanded="false" aria-controls="contact-1">
+          Contact <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="contact" id="contact-1">
+          <div class="contact-inner">
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Faculty of Science, Khon Kaen University</span></p>
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>
+              <span>[TBC: email]</span></p>
+            <a class="c-github" href="https://github.com/NongIngTeerANaD" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="ext">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+      
+      <article class="card">
+        <img class="avatar" src="img/team/gusuma.jpg" alt="Gusuma Bungsaeng" width="120" height="120">
+        <h3>Gusuma Bungsaeng</h3>
+        <p class="role">Student</p>
+        <button type="button" class="contact-btn" aria-expanded="false" aria-controls="contact-2">
+          Contact <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="contact" id="contact-2">
+          <div class="contact-inner">
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>[TBC: affiliation]</span></p>
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>
+              <span>[TBC: email]</span></p>
+            <a class="c-github" href="https://github.com/gusuma" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="ext">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+      
+      <article class="card">
+        <img class="avatar" src="img/team/thanapong.jpg" alt="Assoc. Prof. Thanapong Intharah" width="120" height="120">
+        <h3>Assoc. Prof. Thanapong Intharah</h3>
+        <p class="role advisor">Supervisor</p>
+        <button type="button" class="contact-btn" aria-expanded="false" aria-controls="contact-3">
+          Contact <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="contact" id="contact-3">
+          <div class="contact-inner">
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>[TBC: affiliation]</span></p>
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>
+              <span>[TBC: email]</span></p>
+            
+          </div>
+        </div>
+      </article>
+      
+      <article class="card">
+        <img class="avatar" src="img/team/nattakarn.jpg" alt="Dr. Nattakarn Suwansaksri" width="120" height="120">
+        <h3>Dr. Nattakarn Suwansaksri</h3>
+        <p class="role advisor">Co-advisor</p>
+        <button type="button" class="contact-btn" aria-expanded="false" aria-controls="contact-4">
+          Contact <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="contact" id="contact-4">
+          <div class="contact-inner">
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Internal Medicine, Khon Kaen Hospital</span></p>
+            <p class="c-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>
+              <span>[TBC: email]</span></p>
+            
+          </div>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+
+  <!-- 5. Workflow: put images in static/img/ and change the filename -->
+  <section id="workflow">
+    <h2>Workflow / System Architecture</h2>
+    
+<div class="deck-wrap">
+  <div class="deck wide" role="group" aria-label="IN-Cube workflow and system architecture diagrams">
+    
+    
+    <button type="button" class="photo contain" data-caption="Overview of the IN-Cube Clinical Workflow" aria-label="Enlarge photo 1">
+      <img src="img/workflow/clinical.jpg" alt="IN-Cube workflow and system architecture diagrams, photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo contain" data-caption="IN-Cube Workflow: from Patient Logging to Physician-confirmed Dose" aria-label="Enlarge photo 2">
+      <img src="img/workflow/logging-to-dose.jpg" alt="IN-Cube workflow and system architecture diagrams, photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo contain" data-caption="IN-Cube: System Architecture and AI Workflow" aria-label="Enlarge photo 3">
+      <img src="img/workflow/system-architecture.jpg" alt="IN-Cube workflow and system architecture diagrams, photo 3" draggable="false">
+    </button>
+    
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+  </section>
+
+  <!-- 6. Project Poster -->
+  <section id="poster">
+    <h2>Project Poster</h2>
+    
+<div class="deck-wrap">
+  <div class="deck portrait" role="group" aria-label="IN-Cube project posters">
+    
+    
+    <button type="button" class="photo contain" data-caption="Poster, Thailand New Gen Inventors Award (I-New Gen Award)" aria-label="Enlarge photo 1">
+      <img src="img/posters/inew-gen-poster.jpg" alt="IN-Cube project posters, photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo contain" data-caption="Poster, 52nd International Congress on Science, Technology and Technology-based Innovation (STT52)" aria-label="Enlarge photo 2">
+      <img src="img/posters/stt52-poster.jpg" alt="IN-Cube project posters, photo 2" draggable="false">
+    </button>
+    
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+  </section>
+
+  <!-- 7. Project Presentation -->
+  <section id="presentation">
+    <h2>Project Presentation</h2>
+    <figure>
+      <!-- When you have a video, delete the placeholder div and use:
+      <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID"
+              title="Project presentation" allowfullscreen></iframe> -->
+      <div class="video placeholder video-box" role="img" aria-label="Video placeholder">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M20 16l12 8-12 8z"/></svg>
+        <span>Video coming soon</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 8. Activities & Achievements -->
+  <section id="achievements">
+    <h2>Activities &amp; Achievements</h2>
+    <!-- To add an award: copy one entry. "images" are files in static/img; every award also gets a spare slot for its certificate -->
+    
+    <div class="htrack-outer" id="awards">
+      <div class="htrack-sticky">
+        <div class="htrack" id="htrack">
+          
+          <article class="tl-card">
+            <div class="tl-mark"><span class="tl-dot"></span><span class="tl-year">2026</span><span class="tl-no">01 / 05</span></div>
+            
+<div class="deck-wrap">
+  <div class="deck landscape" role="group" aria-label="Bronze Prize, Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand">
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 1">
+      <img src="img/awards/yrss-1.jpg" alt="Bronze Prize, Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand, photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 2">
+      <img src="img/awards/yrss-2.jpg" alt="Bronze Prize, Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand, photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 3">
+      <img src="img/awards/yrss-3.jpg" alt="Bronze Prize, Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand, photo 3" draggable="false">
+    </button>
+    
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="img/award-cert.svg" alt="Bronze Prize, Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand, certificate" draggable="false">
+    </button>
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show certificate"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+            <p class="award-title">Bronze Prize</p>
+            <p class="award-meta">Young Rising Stars of Science Award 2026 (YRSS), Computer Science, Science Society of Thailand<br>Poster presentation, 52nd International Congress on Science, Technology and Technology-based Innovation (STT52), Khon Kaen University, Thailand</p>
+          </article>
+          
+          <article class="tl-card">
+            <div class="tl-mark"><span class="tl-dot"></span><span class="tl-year">2026</span><span class="tl-no">02 / 05</span></div>
+            
+<div class="deck-wrap">
+  <div class="deck landscape" role="group" aria-label="Finalist, Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT)">
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 1">
+      <img src="img/awards/inew-1.jpg" alt="Finalist, Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT), photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 2">
+      <img src="img/awards/inew-2.jpg" alt="Finalist, Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT), photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo contain" data-caption="" aria-label="Enlarge photo 3">
+      <img src="img/awards/inew-3.jpg" alt="Finalist, Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT), photo 3" draggable="false">
+    </button>
+    
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="img/award-cert.svg" alt="Finalist, Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT), certificate" draggable="false">
+    </button>
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show certificate"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+            <p class="award-title">Finalist</p>
+            <p class="award-meta">Thailand New Gen Inventors Award 2027 (I-New Gen Award), Health and Medical Category, National Research Council of Thailand (NRCT)</p>
+          </article>
+          
+          <article class="tl-card">
+            <div class="tl-mark"><span class="tl-dot"></span><span class="tl-year">2026</span><span class="tl-no">03 / 05</span></div>
+            
+<div class="deck-wrap">
+  <div class="deck landscape" role="group" aria-label="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI)">
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 1">
+      <img src="img/awards/sti-1.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 2">
+      <img src="img/awards/sti-2.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 3">
+      <img src="img/awards/sti-3.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 3" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 4">
+      <img src="img/awards/sti-4.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 4" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 5">
+      <img src="img/awards/sti-5.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 5" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 6">
+      <img src="img/awards/sti-6.jpg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), photo 6" draggable="false">
+    </button>
+    
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="img/award-cert.svg" alt="Honourable Mention, STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI), certificate" draggable="false">
+    </button>
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button><button type="button" aria-label="Show certificate"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+            <p class="award-title">Honourable Mention</p>
+            <p class="award-meta">STI Inventions Contest 2026, Northeastern Regional Round, Ministry of Higher Education, Science, Research and Innovation (MHESI)</p>
+          </article>
+          
+          <article class="tl-card">
+            <div class="tl-mark"><span class="tl-dot"></span><span class="tl-year">2026</span><span class="tl-no">04 / 05</span></div>
+            
+<div class="deck-wrap">
+  <div class="deck landscape" role="group" aria-label="Finalist, KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University">
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 1">
+      <img src="img/awards/medai-1.jpg" alt="Finalist, KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University, photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 2">
+      <img src="img/awards/medai-2.jpg" alt="Finalist, KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University, photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 3">
+      <img src="img/awards/medai-3.jpg" alt="Finalist, KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University, photo 3" draggable="false">
+    </button>
+    
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="img/award-cert.svg" alt="Finalist, KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University, certificate" draggable="false">
+    </button>
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show certificate"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+            <p class="award-title">Finalist</p>
+            <p class="award-meta">KU MedAI Innovation Challenge 2026 (Undergraduate Category), Kasetsart University</p>
+          </article>
+          
+          <article class="tl-card">
+            <div class="tl-mark"><span class="tl-dot"></span><span class="tl-year">2026</span><span class="tl-no">05 / 05</span></div>
+            
+<div class="deck-wrap">
+  <div class="deck landscape" role="group" aria-label="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA)">
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 1">
+      <img src="img/awards/nsc-1.jpg" alt="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA), photo 1" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 2">
+      <img src="img/awards/nsc-2.jpg" alt="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA), photo 2" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 3">
+      <img src="img/awards/nsc-3.jpg" alt="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA), photo 3" draggable="false">
+    </button>
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge photo 4">
+      <img src="img/awards/nsc-4.jpg" alt="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA), photo 4" draggable="false">
+    </button>
+    
+    
+    
+    <button type="button" class="photo" data-caption="" aria-label="Enlarge certificate">
+      <img src="img/award-cert.svg" alt="Project Development Grant, 28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA), certificate" draggable="false">
+    </button>
+    
+  </div>
+  <p class="deck-caption" aria-live="polite"></p>
+  <div class="deck-controls">
+    <button type="button" class="mini" data-deck="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="dots"><button type="button" aria-label="Show photo 1"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show certificate"></button></div>
+    <button type="button" class="mini" data-deck="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+            <p class="award-title">Project Development Grant</p>
+            <p class="award-meta">28th National Software Contest (NSC 28), National Science and Technology Development Agency (NSTDA)</p>
+          </article>
+          
+        </div>
+        <p class="htrack-hint" aria-hidden="true"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer>
+    <p class="footer-note">Research prototype &middot; not validated for clinical use &middot; the physician makes the final decision.</p>
+    <p>&copy; 2026 IN-Cube &middot; Khon Kaen University</p>
+  </footer>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</main>
+
+<!-- Popup used to enlarge a certificate -->
+<dialog id="lightbox">
+  <button type="button" id="lightbox-close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="lightbox-img" src="" alt="">
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
