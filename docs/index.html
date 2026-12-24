@@ -5,10 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IN-Cube</title>
-  <meta name="description" content="IN-Cube: a prototype insulin dosing decision support system for diabetes in pregnancy.">
-  <meta property="og:title" content="IN-Cube">
-  <meta property="og:description" content="A prototype insulin dosing decision support system for diabetes in pregnancy.">
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -31,6 +27,7 @@
       <a href="#poster">Poster</a>
       <a href="#presentation">Video</a>
       <a href="#achievements">Awards</a>
+      <a href="#timeline">Timeline</a>
     </div>
   </nav>
   <!-- Top of page: screen + link on the left, abstract on the right -->
@@ -427,6 +424,41 @@
       </div>
     </div>
   </section>
+  <!-- Project timeline (Gantt). Data: Google Sheet (CSV link set at the top of static/js/gantt.js) -->
+  <section id="timeline">
+    <h2>Project Timeline</h2>
+    <div class="gt-summary">
+      <div class="gt-card"><span class="gt-k">Completed</span><strong id="gt-done">&ndash;</strong>
+        <div class="gt-meter"><i id="gt-done-bar"></i><b id="gt-time-mark" title="Time used"></b></div><small id="gt-done-line"></small></div>
+      <div class="gt-card"><span class="gt-k">Finished vs plan</span>
+        <div class="gt-split"><span><b id="gt-early">0</b>early</span><span><b id="gt-ontime">0</b>on time</span><span><b id="gt-late">0</b>late</span></div>
+        <small><b id="gt-unplanned">0</b> unplanned task(s) done</small></div>
+      <div class="gt-card"><span class="gt-k">Overdue</span><strong id="gt-overdue">&ndash;</strong><small>past plan end, not finished</small></div>
+      <div class="gt-card"><span class="gt-k">Next milestone</span><strong id="gt-next-days">&ndash;</strong><small id="gt-next-name"></small></div>
+    </div>
+    <div class="gt-toolbar">
+      <div class="gt-filters" id="gt-filters">
+        <button type="button" class="on" data-filter="all">All</button>
+        <button type="button" data-filter="week">This week</button>
+        <button type="button" data-filter="done">Done</button>
+        <button type="button" data-filter="overdue">Overdue</button>
+        <button type="button" data-filter="unplanned">Unplanned</button>
+        <button type="button" data-filter="Project">Project</button>
+        <button type="button" data-filter="YRSS">YRSS</button>
+        <button type="button" data-filter="I-New Gen">I-New Gen</button>
+      </div>
+      <div class="gt-actions">
+        <a class="gt-btn" id="gt-open" href="#" target="_blank" rel="noopener" hidden>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4"/></svg>Open sheet</a>
+      </div>
+    </div>
+    <div class="gt-scroll"><div class="gantt" id="gantt" aria-label="Project Gantt chart" data-sample="data/gantt.csv"></div></div>
+    <div class="gt-legend">
+      <span><i class="lg-project"></i>Project</span><span><i class="lg-yrss"></i>YRSS</span><span><i class="lg-inew"></i>I-New Gen</span>
+      <span><i class="lg-plan"></i>Plan</span><span><i class="lg-early"></i>Actual: early</span><span><i class="lg-ontime"></i>Actual: on time</span>
+      <span><i class="lg-late"></i>Actual: late</span><span><i class="lg-unplanned"></i>Unplanned</span><span><i class="lg-ms"></i>Milestone</span><span><i class="lg-today"></i>Today</span>
+    </div>
+  </section>
   <!-- 9. Footer -->
   <footer>
     <p class="footer-note">Research prototype &middot; not validated for clinical use &middot; the physician makes the final decision.</p>
@@ -440,5 +472,6 @@
   <img id="lightbox-img" src="" alt="">
 </dialog>
 <script src="js/script.js"></script>
+  <script src="js/gantt.js"></script>
 </body>
 </html>
