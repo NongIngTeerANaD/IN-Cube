@@ -1,9 +1,9 @@
 // Project timeline (Gantt chart)
 // Data comes from a Google Sheet published as CSV, so the team edits the sheet and the page follows.
 // Paste the "Publish to web" CSV link here. While it is empty, the sample file static/data/gantt.csv is shown.
-const SHEET_CSV_URL = "";
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNSJ5CAhhXKccUSJCpx5UtLCf1LBgYsveOReHMRMfXjBV_TMabr3EN91_-WA6lXiE51W7mCLl7xGcr/pub?gid=2147244732&single=true&output=csv";
 // Optional: the normal link of the sheet, shown as an "Open sheet" button for the team. Leave empty to hide it.
-const SHEET_EDIT_URL = "";
+const SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1Y29nOZwG7mfcocfMmGo3z7_hTfdNRoleJuGJ3FZ1BsI/edit?gid=2147244732";
 
 (() => {
   const root = document.getElementById("gantt");
