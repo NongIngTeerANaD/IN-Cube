@@ -1,0 +1,24 @@
+{
+  "target": "x2",
+  "architecture": "Stateful NS-LSTM (patient-state LSTM variant)",
+  "feature_cols": [
+    "x2",
+    "ค่าเลือดก่อนฉีด insulin",
+    "HbA1c (%)",
+    "น้ำหนัก (kg)",
+    "วันก่อนคลอด",
+    "is_เช้า",
+    "is_เที่ยง",
+    "is_เย็น",
+    "GA_sin",
+    "GA_cos"
+  ],
+  "n_features": 10,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "scaler_Y_type": "RobustScaler",
+  "checkpoint_epoch_index": 23,
+  "checkpoint_train_loss": 0.11560478537006581,
+  "checkpoint_val_loss": 0.13463085110768502,
+  "source_sha256": "fdf88082b856c594882a920f820ac4cf20e66af34a37ba478d5d74eeb75dca19"
+}
